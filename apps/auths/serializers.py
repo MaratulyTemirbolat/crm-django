@@ -1,5 +1,7 @@
 from typing import Any
 
+from django.utils.translation import gettext
+
 from rest_framework.serializers import (
     ModelSerializer,
     Serializer,
@@ -8,6 +10,7 @@ from rest_framework.serializers import (
     ValidationError,
 )
 
+from apps.auths.caches import PreferredLanguageCacheAccessor
 from apps.auths.models import CustomUser
 
 
@@ -47,14 +50,17 @@ class UserLoginSerializer(Serializer):
         if not user:
             raise ValidationError(
                 detail={
-                    "email": [f"User with email '{email}' does not exist."]
+                    "email": [
+                        gettext("User with email '%(email)s' does not exist.")
+                        % {"email": email}
+                    ]
                 }
             )
 
         if not user.check_password(raw_password=password):
             raise ValidationError(
                 detail={
-                    "password": ["Incorrect password."]
+                    "password": [gettext("Incorrect password.")]
                 }
             )
 
@@ -133,4 +139,11 @@ class CustomUserUpdateSerializer(CustomUserBaseSerializer):
         fields = (
             "email",
             "full_name",
+            "preferred_language",
         )
+
+    def update(self, instance: CustomUser, validated_data: dict[str, Any]) -> CustomUser:
+        """Saves the user and deletes the old language from the cache."""
+        user: CustomUser = super().update(instance, validated_data)
+        PreferredLanguageCacheAccessor.delete(user_id=user.id)
+        return user

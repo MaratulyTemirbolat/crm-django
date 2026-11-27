@@ -1,0 +1,111 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 15:08+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: apps/auths/admin.py:47
+msgid "General information"
+msgstr "Жалпы ақпарат"
+
+#: apps/auths/admin.py:58
+msgid "Permissions"
+msgstr "Рұқсаттар"
+
+#: apps/auths/admin.py:67
+msgid "Date and time information"
+msgstr "Күні мен уақыты"
+
+#: apps/auths/admin.py:98
+msgid "Deleted"
+msgstr "Жойылған"
+
+#: apps/auths/admin.py:99
+msgid "Not deleted"
+msgstr "Жойылмаған"
+
+#: apps/auths/admin.py:100
+msgid "Status"
+msgstr "Күйі"
+
+#: apps/auths/admin.py:102
+msgid "Deactivate selected users"
+msgstr "Таңдалған пайдаланушыларды бұғаттау"
+
+#: apps/auths/admin.py:110
+#, python-format
+msgid "%(count)d user was deactivated."
+msgid_plural "%(count)d users were deactivated."
+msgstr[0] "%(count)d пайдаланушы бұғатталды."
+msgstr[1] "%(count)d пайдаланушы бұғатталды."
+
+#: apps/auths/apps.py:8
+msgid "Accounts"
+msgstr "Аккаунттар"
+
+#: apps/auths/models.py:30
+msgid "Email is required."
+msgstr "Email міндетті."
+
+#: apps/auths/models.py:34
+msgid "Full name is required."
+msgstr "Толық аты-жөні міндетті."
+
+#: apps/auths/models.py:98
+msgid "Email"
+msgstr "Email"
+
+#: apps/auths/models.py:102
+msgid "Full name"
+msgstr "Толық аты-жөні"
+
+#: apps/auths/models.py:108
+msgid "Preferred language"
+msgstr "Таңдаулы тіл"
+
+#: apps/auths/models.py:129
+msgid "User"
+msgstr "Пайдаланушы"
+
+#: apps/auths/models.py:130
+msgid "Users"
+msgstr "Пайдаланушылар"
+
+#: apps/auths/serializers.py:54
+#, python-format
+msgid "User with email '%(email)s' does not exist."
+msgstr "'%(email)s' email-і бар пайдаланушы табылмады."
+
+#: apps/auths/serializers.py:63
+msgid "Incorrect password."
+msgstr "Құпиясөз қате."
+
+#: settings/base.py:99
+msgid "English"
+msgstr ""
+
+#: settings/base.py:100
+msgid "Russian"
+msgstr ""
+
+#: settings/base.py:101
+msgid "Kazakh"
+msgstr ""
+
+#: settings/urls.py:44
+msgid "CRM administration"
+msgstr "CRM әкімшілігі"

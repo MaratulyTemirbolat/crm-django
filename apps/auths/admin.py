@@ -1,6 +1,8 @@
-from django.contrib.admin import register, ModelAdmin
-from django.utils.safestring import mark_safe
+from django.contrib.admin import register, ModelAdmin, action
 from django.core.handlers.wsgi import WSGIRequest
+from django.db.models import QuerySet
+from django.utils.html import format_html
+from django.utils.translation import gettext, gettext_lazy, ngettext
 
 from apps.auths.models import CustomUser
 
@@ -42,17 +44,18 @@ class CustomUserAdmin(ModelAdmin):
     # )
     fieldsets = (
         (
-            'General information',
+            gettext_lazy("General information"),
             {
                 'fields': (
                     "id",
                     "email",
                     "full_name",
+                    "preferred_language",
                 )
             },
         ),
         (
-            'Permissions',
+            gettext_lazy("Permissions"),
             {
                 'fields': (
                     ("is_staff", "is_active"),
@@ -61,7 +64,7 @@ class CustomUserAdmin(ModelAdmin):
             },
         ),
         (
-            'Date and time information',
+            gettext_lazy("Date and time information"),
             {
                 'fields': (
                     "created_at",
@@ -72,6 +75,7 @@ class CustomUserAdmin(ModelAdmin):
         ),
     )
     list_per_page = 50
+    actions = ("deactivate_users",)
     list_display_links = (
         "id",
         "email",
@@ -87,17 +91,27 @@ class CustomUserAdmin(ModelAdmin):
         return self.readonly_fields
 
 
-    def is_deleted(self, instance: CustomUser | None = None) -> str:
+    def is_deleted(self, instance: CustomUser) -> str:
         """Return html wrapped information about user existence."""
 
-        if isinstance(instance, CustomUser) and not instance.deleted_at:
-            if not instance.deleted_at:
-                return mark_safe('<span style="color: green; font-weight: bold;">Not deleted</span>')
-            else:
-                return mark_safe('<span style="color: red; font-weight: bold;">Deleted</span>')
-    
-        return mark_safe('<span style="color: gray; font-weight: bold;">Unknown</span>')
-    is_deleted.short_description = "Status"
+        if instance.deleted_at:
+            return format_html('<span style="color: red;">{}</span>', gettext("Deleted"))
+        return format_html('<span style="color: green;">{}</span>', gettext("Not deleted"))
+    is_deleted.short_description = gettext_lazy("Status")
+
+    @action(description=gettext_lazy("Deactivate selected users"))
+    def deactivate_users(self, request: WSGIRequest, queryset: QuerySet[CustomUser]) -> None:
+        """Turns off the selected users."""
+
+        count: int = queryset.update(is_active=False)
+        self.message_user(
+            request,
+            ngettext(
+                "%(count)d user was deactivated.",
+                "%(count)d users were deactivated.",
+                count,
+            ) % {"count": count},
+        )
 
     # def get_fields(self, request: WSGIRequest, obj: CustomUser | None = None) -> tuple[str, ...]:
     #     current_user: CustomUser | None = request.user

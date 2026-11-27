@@ -10,6 +10,13 @@ SECRET_KEY = config("CRM_SECRET_KEY", cast=str)
 ENV_ID = config("CRM_ENV_ID", cast=str)
 
 # ---------------------------------------
+# Redis
+#
+REDIS_HOST = config("CRM_REDIS_HOST", cast=str)
+REDIS_PORT = config("CRM_REDIS_PORT", cast=int)
+REDIS_DB = config("CRM_REDIS_DB", cast=int)
+
+# ---------------------------------------
 # Django REST Framework settings
 #
 REST_FRAMEWORK = {

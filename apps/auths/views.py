@@ -16,6 +16,10 @@ from rest_framework.status import (
 
 from apps.auths.models import CustomUser
 from apps.abstracts.mixins import DRFResponseMixin
+from apps.abstracts.paginators import (
+    CustomCursorPagination,
+    CustomPageNumberPagination,
+)
 from apps.abstracts.decorators import validate_serializer_data, find_queryset_object_by_query_pk
 from apps.auths.serializers import (
     CustomUserBaseSerializer,
@@ -89,14 +93,15 @@ class CustomUserViewSet(DRFResponseMixin, ViewSet):
 
     def list(self, request: DRFRequest, *args: Any, **kwargs: Any) -> DRFResponse:
         """
-        Returns a list of all users.
+        Returns a list of users, one page at a time.
         """
-        users = self.queryset.all()[:5]
+        users = self.queryset.order_by("-id")
         return self.get_drf_response(
             request=request,
             data=users,
             serializer_class=CustomUserListSerializer,
             many=True,
+            paginator=CustomPageNumberPagination(),
         )
 
     @action(
@@ -186,8 +191,9 @@ class CustomUserViewSet(DRFResponseMixin, ViewSet):
         user: CustomUser = kwargs["object"]
         return self.get_drf_response(
             request=request,
-            data=user.created_tasks.all(),  # Task.objects.filter(author_id=user.id)
+            data=user.created_tasks.all(),
             serializer_class=TaskListSerializer,
             many=True,
+            paginator=CustomCursorPagination(),
         )
         

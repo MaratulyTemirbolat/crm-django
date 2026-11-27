@@ -1,5 +1,7 @@
 import os
 
+from django.utils.translation import gettext_lazy
+
 from settings.conf import *  # noqa
 
 
@@ -34,11 +36,13 @@ PROJECT_APPS = [
 INSTALLED_APPS = DJANGO_AND_THIRD_PARTY_APPS + PROJECT_APPS
 
 # ----------------------------------------------
-# Middleware | Templates | Validators
+# Middleware | Templates | Validators | Cache
 #
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    "django.middleware.locale.LocaleMiddleware",
+    "apps.auths.middlewares.UserLanguageMiddleware",
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -75,13 +79,33 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        },
+    }
+}
 
 # ----------------------------------------------
 # Internationalization
 #
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'UTC'
+ENGLISH_LANGUAGE_CODE = "en"
+RUSSIAN_LANGUAGE_CODE = "ru"
+KAZAKH_LANGUAGE_CODE = "kk"
+LANGUAGES = (
+    (ENGLISH_LANGUAGE_CODE, gettext_lazy("English")),
+    (RUSSIAN_LANGUAGE_CODE, gettext_lazy("Russian")),
+    (KAZAKH_LANGUAGE_CODE, gettext_lazy("Kazakh")),
+)
+LANGUAGE_CODE = ENGLISH_LANGUAGE_CODE
 USE_I18N = True
+LOCALE_PATHS = [
+    os.path.join(BASE_DIR, "locale"),
+]
+TIME_ZONE = 'UTC'
 USE_TZ = True
 
 # ----------------------------------------------

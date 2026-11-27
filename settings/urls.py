@@ -22,17 +22,23 @@ from rest_framework_simplejwt.views import (
     TokenVerifyView,
 )
 
+from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.conf import settings
 from django.contrib import admin
 from django.urls import path, include
+from django.utils.translation import gettext_lazy
 
 urlpatterns = [
-    path(config("CRM_ADMIN_URL", cast=str), admin.site.urls),
     path("api/auths/", include("apps.auths.urls")),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/token/verify/', TokenVerifyView.as_view(), name='token_verify'),
 ]+ debug_toolbar_urls()
 
+urlpatterns += i18n_patterns(
+    path(config("CRM_ADMIN_URL", cast=str), admin.site.urls),
+)
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+admin.site.site_header = gettext_lazy("CRM administration")
