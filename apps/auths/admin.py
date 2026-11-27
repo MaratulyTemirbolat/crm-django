@@ -99,11 +99,11 @@ class CustomUserAdmin(ModelAdmin):
         return format_html('<span style="color: green;">{}</span>', gettext("Not deleted"))
     is_deleted.short_description = gettext_lazy("Status")
 
-    @action(description=gettext_lazy("Deactivate selected users"))
+    @action(description=gettext_lazy("Deactivate selected users"), permissions=("change",))
     def deactivate_users(self, request: WSGIRequest, queryset: QuerySet[CustomUser]) -> None:
         """Turns off the selected users."""
 
-        count: int = queryset.update(is_active=False)
+        count: int = queryset.exclude(id=request.user.id).update(is_active=False)
         self.message_user(
             request,
             ngettext(
