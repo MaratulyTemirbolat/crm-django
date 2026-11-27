@@ -40,7 +40,7 @@ class CustomUserViewSet(DRFResponseMixin, ViewSet):
 
     queryset = CustomUser.objects
     serializer_class = CustomUserBaseSerializer
-    # permission_classes = (IsAuthenticated,)
+    permission_classes = (IsAuthenticated, IsUserOwner)
 
     @action(
         methods=("POST",),
@@ -143,6 +143,7 @@ class CustomUserViewSet(DRFResponseMixin, ViewSet):
         Deletes a specific User instance by ID.
         """
         user: CustomUser = kwargs["object"]
+        self.check_object_permissions(request, user)
         user.delete()
         return DRFResponse(status=HTTP_204_NO_CONTENT)
 
